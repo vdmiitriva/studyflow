@@ -46,11 +46,4 @@ def read_free_windows(
             detail=str(exc),
         ) from exc
 
-    return [
-        FreeWindow(
-            starts_at=start,
-            ends_at=end,
-            minutes=int((end - start).total_seconds() // 60),
-        )
-        for start, end in windows
-    ]
+    return [FreeWindow.between(start, end) for start, end in windows]

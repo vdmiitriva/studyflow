@@ -1,5 +1,5 @@
 from dataclasses import asdict
-from datetime import UTC, datetime
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends
@@ -69,18 +69,6 @@ def to_suggested_task(
     return SuggestedTask(**data, reason=reason)
 
 
-def to_free_window(start: datetime, end: datetime) -> FreeWindow:
-    # The length is taken in UTC: two moments with the same time zone object
-    # are subtracted by the wall clock, which ignores a clock change.
-    elapsed = end.astimezone(UTC) - start.astimezone(UTC)
-
-    return FreeWindow(
-        starts_at=start,
-        ends_at=end,
-        minutes=int(elapsed.total_seconds() // 60),
-    )
-
-
 @router.get("", response_model=HomeResponse)
 def read_home(
     now: datetime = Depends(get_now),
@@ -122,5 +110,5 @@ def read_home(
             tasks=[to_home_task(item, now, zone) for item in deadlines.tasks],
         ),
         week=HomeWeek(**asdict(week)),
-        free_today=[to_free_window(start, end) for start, end in free_today],
+        free_today=[FreeWindow.between(start, end) for start, end in free_today],
     )

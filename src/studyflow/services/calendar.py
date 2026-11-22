@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from studyflow.models.time_block import TimeBlock
 from studyflow.services.time_blocks import check_period, overlaps
+from studyflow.timezones import elapsed
 
 Period = tuple[datetime, datetime]
 
@@ -117,7 +118,7 @@ def get_free_windows(
 
     for window in work_windows(period_start, period_end, zone, day_start, day_end):
         for start, end in subtract_busy(window, busy):
-            if end - start >= shortest:
+            if elapsed(start, end) >= shortest:
                 free.append((start.astimezone(zone), end.astimezone(zone)))
 
     return free

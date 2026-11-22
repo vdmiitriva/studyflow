@@ -19,6 +19,7 @@ from studyflow.services.time_blocks import (
     get_block,
     get_task_of_user,
 )
+from studyflow.timezones import elapsed
 
 WEEKDAYS = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
 
@@ -216,9 +217,12 @@ def moved_times(
         starts_at = to_instant(starts_at.astimezone(zone).date(), start_time, zone)
 
     if duration_minutes is not None:
-        ends_at = starts_at + timedelta(minutes=duration_minutes)
+        duration = timedelta(minutes=duration_minutes)
     else:
-        ends_at = starts_at + (block.ends_at - block.starts_at)
+        duration = elapsed(block.starts_at, block.ends_at)
+
+    # Added in UTC: a timedelta added to a local time ignores a clock change.
+    ends_at = (starts_at.astimezone(UTC) + duration).astimezone(starts_at.tzinfo)
 
     return starts_at, ends_at
 
