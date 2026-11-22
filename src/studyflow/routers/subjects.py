@@ -125,7 +125,7 @@ def delete_subject(
     except IntegrityError:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="Cannot delete a subject that has tasks",
+            detail="Cannot delete a subject that has tasks or time blocks",
         ) from None
 
     if not deleted:

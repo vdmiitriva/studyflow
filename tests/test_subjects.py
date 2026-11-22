@@ -1,3 +1,4 @@
+from datetime import UTC, datetime, timedelta
 from unittest.mock import MagicMock
 from uuid import uuid4
 
@@ -5,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from studyflow.models import Subject, Task, User
+from studyflow.models import Subject, Task, TimeBlock, User
 from studyflow.schemas.subjects import SubjectCreate, SubjectUpdate
 from studyflow.services.sessions import create_session
 from studyflow.services.subjects import (
@@ -429,6 +430,9 @@ def test_delete_subject_with_tasks_returns_conflict(
     response = client.delete(f"/api/v1/subjects/{subject.id}")
 
     assert response.status_code == 409
+    assert response.json()["detail"] == (
+        "Cannot delete a subject that has tasks or time blocks"
+    )
     assert db_session.get(Subject, subject.id) is not None
 
 
@@ -442,6 +446,37 @@ def test_delete_subject_without_authentication_returns_401(
     response = client.delete(f"/api/v1/subjects/{subject.id}")
 
     assert response.status_code == 401
+
+
+def test_delete_subject_with_time_blocks_returns_conflict(
+    client: TestClient,
+    db_session: Session,
+) -> None:
+    user = create_user(db_session)
+    subject = create_subject(db_session, user)
+
+    # A block attached straight to the subject, with no task involved.
+    starts_at = datetime(2026, 11, 10, 9, 0, tzinfo=UTC)
+    block = TimeBlock(
+        user_id=user.id,
+        subject_id=subject.id,
+        title="Самоподготовка",
+        starts_at=starts_at,
+        ends_at=starts_at + timedelta(hours=1),
+    )
+    db_session.add(block)
+    db_session.flush()
+
+    authenticate(client, db_session, user)
+
+    response = client.delete(f"/api/v1/subjects/{subject.id}")
+
+    assert response.status_code == 409
+    assert response.json()["detail"] == (
+        "Cannot delete a subject that has tasks or time blocks"
+    )
+    assert db_session.get(Subject, subject.id) is not None
+    assert db_session.get(TimeBlock, block.id) is not None
 
 
 # SERVICE ERROR HANDLING
