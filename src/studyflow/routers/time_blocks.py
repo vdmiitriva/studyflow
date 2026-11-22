@@ -9,12 +9,14 @@ from sqlalchemy.orm import Session
 from studyflow.database import get_db
 from studyflow.dependencies.auth import get_current_user
 from studyflow.dependencies.csrf import require_csrf
+from studyflow.models.subject import Subject
 from studyflow.models.time_block import TimeBlock
 from studyflow.models.user import User
 from studyflow.schemas.time_blocks import (
     BlockConflictResponse,
     BlockCreate,
     BlockResponse,
+    BlockSubject,
     BlockSummary,
     BlockUpdate,
 )
@@ -37,9 +39,35 @@ CONFLICT_RESPONSE = {
 }
 
 
-def to_response(block: TimeBlock, conflict_ids: list[UUID]) -> BlockResponse:
+def to_response(
+    block: TimeBlock,
+    conflict_ids: list[UUID],
+    subject: Subject | None,
+) -> BlockResponse:
     response = BlockResponse.model_validate(block)
-    return response.model_copy(update={"conflicting_block_ids": conflict_ids})
+    subject_info = None if subject is None else BlockSubject.model_validate(subject)
+    return response.model_copy(
+        update={"conflicting_block_ids": conflict_ids, "subject": subject_info}
+    )
+
+
+def to_responses(
+    db: Session,
+    user_id: UUID,
+    blocks: list[TimeBlock],
+    conflicts: dict[UUID, list[UUID]],
+) -> list[BlockResponse]:
+    """Responses for many blocks; their subjects are loaded in one query."""
+    subjects = block_service.get_block_subjects(db, user_id, blocks)
+    return [
+        to_response(block, conflicts.get(block.id, []), subjects.get(block.id))
+        for block in blocks
+    ]
+
+
+def to_single_response(db: Session, user_id: UUID, block: TimeBlock) -> BlockResponse:
+    conflicts = {block.id: block_service.get_conflict_ids(db, block)}
+    return to_responses(db, user_id, [block], conflicts)[0]
 
 
 def conflict_error(exc: BlockConflictError) -> HTTPException:
@@ -81,7 +109,7 @@ def create_block(
     except BlockConflictError as exc:
         raise conflict_error(exc) from exc
 
-    return to_response(block, block_service.get_conflict_ids(db, block))
+    return to_single_response(db, user.id, block)
 
 
 @router.get("/", response_model=list[BlockResponse])
@@ -100,7 +128,7 @@ def read_blocks(
         ) from exc
 
     conflicts = block_service.get_conflict_map(db, user.id, period_start, period_end)
-    return [to_response(block, conflicts.get(block.id, [])) for block in blocks]
+    return to_responses(db, user.id, blocks, conflicts)
 
 
 @router.get("/{block_id}", response_model=BlockResponse)
@@ -117,7 +145,7 @@ def read_block(
             detail="Block not found",
         )
 
-    return to_response(block, block_service.get_conflict_ids(db, block))
+    return to_single_response(db, user.id, block)
 
 
 @router.patch(
@@ -160,7 +188,7 @@ def edit_block(
             detail="Block not found",
         )
 
-    return to_response(block, block_service.get_conflict_ids(db, block))
+    return to_single_response(db, user.id, block)
 
 
 @router.delete(

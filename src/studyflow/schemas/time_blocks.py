@@ -90,6 +90,16 @@ class BlockUpdate(BaseModel):
         return self
 
 
+class BlockSubject(BaseModel):
+    """The subject of a block: it gives the block its color."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    name: str
+    color: str
+
+
 class BlockResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -97,6 +107,7 @@ class BlockResponse(BaseModel):
     user_id: uuid.UUID
     task_id: uuid.UUID | None
     subject_id: uuid.UUID | None
+    subject: BlockSubject | None = None
     series_id: uuid.UUID | None
     title: str
     starts_at: datetime

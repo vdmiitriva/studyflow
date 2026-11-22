@@ -2,9 +2,10 @@ from datetime import datetime, timedelta
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import and_, select
+from sqlalchemy import Select, and_, func, select
 from sqlalchemy.orm import Session, aliased
 
+from studyflow.models.subject import Subject
 from studyflow.models.task import Task
 from studyflow.models.time_block import TimeBlock
 from studyflow.schemas.time_blocks import BlockCreate, BlockUpdate
@@ -12,9 +13,11 @@ from studyflow.services.tasks import SubjectNotFoundError, validate_subject
 
 MAX_PERIOD = timedelta(days=62)
 MAX_CONFLICTS_SHOWN = 10
+BlockWithSubject = tuple[TimeBlock, Subject | None]
 
 __all__ = [
     "BlockConflictError",
+    "BlockWithSubject",
     "SubjectNotFoundError",
     "TaskNotFoundError",
     "check_period",
@@ -22,9 +25,11 @@ __all__ = [
     "delete_block",
     "find_conflicts",
     "get_block",
+    "get_block_subjects",
     "get_conflict_ids",
     "get_conflict_map",
     "list_blocks",
+    "select_blocks_with_subject",
     "update_block",
 ]
 
@@ -77,6 +82,44 @@ def get_block(db: Session, user_id: UUID, block_id: UUID) -> TimeBlock | None:
             TimeBlock.user_id == user_id,
         )
     )
+
+
+def select_blocks_with_subject(user_id: UUID) -> Select:
+    """Blocks of the user together with the subject that gives them a color.
+
+    A block has the subject it was given directly, or else the subject of its
+    task. A block without either has no subject (None).
+    """
+    subject_id = func.coalesce(TimeBlock.subject_id, Task.subject_id)
+
+    return (
+        select(TimeBlock, Subject)
+        .select_from(TimeBlock)
+        .outerjoin(
+            Task,
+            and_(Task.id == TimeBlock.task_id, Task.user_id == TimeBlock.user_id),
+        )
+        .outerjoin(
+            Subject,
+            and_(Subject.id == subject_id, Subject.user_id == TimeBlock.user_id),
+        )
+        .where(TimeBlock.user_id == user_id)
+    )
+
+
+def get_block_subjects(
+    db: Session,
+    user_id: UUID,
+    blocks: list[TimeBlock],
+) -> dict[UUID, Subject | None]:
+    """The subject of every given block, found with a single query."""
+    if not blocks:
+        return {}
+
+    query = select_blocks_with_subject(user_id).where(
+        TimeBlock.id.in_([block.id for block in blocks])
+    )
+    return {block.id: subject for block, subject in db.execute(query)}
 
 
 def find_conflicts(

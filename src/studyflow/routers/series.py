@@ -9,7 +9,7 @@ from studyflow.database import get_db
 from studyflow.dependencies.auth import get_current_user
 from studyflow.dependencies.csrf import require_csrf
 from studyflow.models.user import User
-from studyflow.routers.time_blocks import to_response
+from studyflow.routers.time_blocks import to_responses
 from studyflow.schemas.series import (
     FollowingDeleteResponse,
     FollowingUpdate,
@@ -142,7 +142,7 @@ def create_series(
         blocks[0].starts_at,
         blocks[-1].ends_at,
     )
-    return [to_response(block, conflicts.get(block.id, [])) for block in blocks]
+    return to_responses(db, user.id, blocks, conflicts)
 
 
 @router.patch(
@@ -206,7 +206,7 @@ def update_following_blocks(
         min(block.starts_at for block in blocks),
         max(block.ends_at for block in blocks),
     )
-    return [to_response(block, conflicts.get(block.id, [])) for block in blocks]
+    return to_responses(db, user.id, blocks, conflicts)
 
 
 @router.delete(
