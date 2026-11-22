@@ -1243,7 +1243,7 @@ def test_list_tasks_sorts_by_created_at_desc(client, db_session):
         db_session.add_all([older, newer])
         db_session.commit()
 
-        response = client.get("/api/v1/tasks")
+        response = client.get("/api/v1/tasks/")
 
         assert response.status_code == 200
         tasks = response.json()
@@ -1278,7 +1278,7 @@ def test_list_tasks_sorts_by_created_at_asc(client, db_session):
         db_session.commit()
 
         response = client.get(
-            "/api/v1/tasks",
+            "/api/v1/tasks/",
             params={"sort_by": "created_at", "order": "asc"},
         )
 
@@ -1314,7 +1314,7 @@ def test_list_tasks_sorts_by_deadline_asc(client, db_session):
         db_session.commit()
 
         response = client.get(
-            "/api/v1/tasks",
+            "/api/v1/tasks/",
             params={"sort_by": "deadline", "order": "asc"},
         )
 
@@ -1350,7 +1350,7 @@ def test_list_tasks_sorts_by_deadline_desc(client, db_session):
         db_session.commit()
 
         response = client.get(
-            "/api/v1/tasks",
+            "/api/v1/tasks/",
             params={"sort_by": "deadline", "order": "desc"},
         )
 
@@ -1387,7 +1387,7 @@ def test_list_tasks_deadline_sort_places_missing_deadlines_last(client, db_sessi
 
         for order in ("asc", "desc"):
             response = client.get(
-                "/api/v1/tasks",
+                "/api/v1/tasks/",
                 params={"sort_by": "deadline", "order": order},
             )
 
@@ -1426,7 +1426,7 @@ def test_list_tasks_combines_overdue_filter_with_deadline_sort(client, db_sessio
         db_session.commit()
 
         response = client.get(
-            "/api/v1/tasks",
+            "/api/v1/tasks/",
             params={
                 "date_filter": "overdue",
                 "sort_by": "deadline",
@@ -1449,7 +1449,7 @@ def test_list_tasks_rejects_invalid_sort_by(client, db_session):
     app.dependency_overrides[get_current_user] = lambda: user
     try:
         response = client.get(
-            "/api/v1/tasks",
+            "/api/v1/tasks/",
             params={"sort_by": "title"},
         )
 
@@ -1464,7 +1464,7 @@ def test_list_tasks_rejects_invalid_order(client, db_session):
     app.dependency_overrides[get_current_user] = lambda: user
     try:
         response = client.get(
-            "/api/v1/tasks",
+            "/api/v1/tasks/",
             params={"order": "sideways"},
         )
 

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StudyFlow</title>
+  </head>
+  <body>
+    <h1>StudyFlow</h1>
+    <p>Заглушка. Здесь будет интерфейс.</p>
+    <button id="check">Проверить API</button>
+    <p id="result"></p>
+
+    <script>
+      document.getElementById("check").addEventListener("click", async () => {
+        const result = document.getElementById("result");
+        try {
+          const response = await fetch("/api/v1/health", {
+            credentials: "same-origin",
+          });
+          const data = await response.json();
+          result.textContent = "API отвечает: " + data.status;
+        } catch (error) {
+          result.textContent = "API недоступен";
+        }
+      });
+    </script>
+  </body>
+</html>
