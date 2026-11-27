@@ -1,0 +1,100 @@
+/* Каркас страницы: меню и область экрана. Сначала телефон, потом широкий экран. */
+#app {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.screen {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 16px calc(var(--nav-height) + 24px + env(safe-area-inset-bottom));
+}
+
+/* На экране входа меню нет, поэтому и запас снизу не нужен. */
+.screen.no-nav {
+  padding-bottom: 24px;
+}
+
+/* Телефон: меню прижато к низу экрана. */
+.nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+
+.nav a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--nav-height);
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+
+.nav a.active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nav svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav a.active svg {
+  stroke: var(--accent);
+}
+
+/* Широкий экран: меню слева, как в макете. */
+@media (min-width: 800px) {
+  #app.with-nav {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+  }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    gap: 4px;
+    height: 100vh;
+    padding: 24px 12px;
+    border-top: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .nav a {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+
+  .nav a.active {
+    background: var(--accent-soft);
+  }
+
+  .screen {
+    width: 100%;
+    padding: 32px;
+  }
+}

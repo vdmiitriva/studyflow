@@ -1,0 +1,377 @@
+/* Повторяющиеся детали: карточки, кнопки, поля, сообщения. */
+.card {
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card + .card {
+  margin-top: 16px;
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 8vh auto 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 20px 0;
+  padding: 4px;
+  background: #ececec;
+  border-radius: 999px;
+}
+
+.tab {
+  flex: 1;
+  min-height: 44px;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 500;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: var(--text);
+  background: var(--card);
+}
+
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* 16px в полях ввода: иначе iPhone приближает страницу при фокусе. */
+.field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 16px;
+  background: #fff;
+  border: 1px solid #d4d4d4;
+  border-radius: var(--radius-sm);
+}
+
+.field input:focus {
+  border-color: transparent;
+  outline: 2px solid var(--accent);
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 20px;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  background: var(--card);
+  border: 1px solid #d4d4d4;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Главная кнопка всегда почти чёрная, от акцентного цвета не зависит. */
+.btn-primary {
+  color: #fff;
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.btn-wide {
+  width: 100%;
+}
+
+.message {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border-radius: 12px;
+}
+
+.message.error {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.message.ok {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.row:last-of-type {
+  margin-bottom: 16px;
+  border-bottom: 0;
+}
+
+.toast {
+  position: fixed;
+  bottom: calc(var(--nav-height) + 16px + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 20;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  color: #fff;
+  background: var(--ok);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transform: translateX(-50%);
+}
+
+.toast.error {
+  background: var(--danger);
+}
+
+/* ---------- заголовок экрана, списки ---------- */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.page-head h1 {
+  margin: 0;
+}
+
+.list {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.list-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.list-item:first-child {
+  border-top: 0;
+}
+
+.dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.item-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.empty {
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.empty p {
+  margin: 0 0 16px;
+}
+
+.btn-danger {
+  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-text-danger {
+  color: var(--danger);
+}
+
+/* ---------- окна ---------- */
+dialog.modal {
+  width: min(92vw, 440px);
+  padding: 24px;
+  color: var(--text);
+  background: var(--card);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+dialog.modal::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+dialog.modal h2 {
+  margin-bottom: 16px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ---------- выбор цвета ---------- */
+fieldset.swatches {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+.swatches legend {
+  margin-bottom: 4px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  position: relative;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+
+.swatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.swatch span {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.swatch input:checked + span {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--text);
+}
+
+.swatch input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+/* ---------- фильтры и задачи ---------- */
+.filters {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--text);
+  font: inherit;
+  background: var(--card);
+  border: 1px solid #d4d4d4;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip-btn[aria-pressed="true"] {
+  color: #fff;
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.filter-selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.filter-selects .field {
+  margin-bottom: 0;
+}
+
+.field select,
+.select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #d4d4d4;
+  border-radius: var(--radius-sm);
+}
+
+.task-title {
+  font-weight: 500;
+}
+
+.task-title.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 0.9rem;
+}
+
+.overdue {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.badge {
+  padding: 2px 10px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  background: var(--accent-soft);
+  border-radius: 999px;
+}

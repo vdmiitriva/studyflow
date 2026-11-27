@@ -2,28 +2,37 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <title>StudyFlow</title>
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/components.css" />
   </head>
   <body>
-    <h1>StudyFlow</h1>
-    <p>Заглушка. Здесь будет интерфейс.</p>
-    <button id="check">Проверить API</button>
-    <p id="result"></p>
+    <div id="app">
+      <nav id="nav" class="nav" hidden>
+        <a href="#/today" data-route="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Сегодня</a>
+        <a href="#/calendar" data-route="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Календарь</a>
+        <a href="#/tasks" data-route="tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg>Задачи</a>
+        <a href="#/subjects" data-route="subjects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg>Предметы</a>
+        <a href="#/settings" data-route="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Настройки</a>
+      </nav>
+      <main id="screen" class="screen"></main>
+    </div>
 
-    <script>
-      document.getElementById("check").addEventListener("click", async () => {
-        const result = document.getElementById("result");
-        try {
-          const response = await fetch("/api/v1/health", {
-            credentials: "same-origin",
-          });
-          const data = await response.json();
-          result.textContent = "API отвечает: " + data.status;
-        } catch (error) {
-          result.textContent = "API недоступен";
-        }
-      });
-    </script>
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <!-- Порядок важен: каждый следующий файл использует предыдущие. -->
+    <script src="/js/api.js"></script>
+    <script src="/js/time.js"></script>
+    <script src="/js/format.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/screens/login.js"></script>
+    <script src="/js/screens/subjects.js"></script>
+    <script src="/js/screens/tasks.js"></script>
+    <script src="/js/app.js"></script>
   </body>
 </html>
