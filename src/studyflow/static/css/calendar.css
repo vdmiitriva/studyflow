@@ -18,7 +18,7 @@
 .ev-free {
   display: block;
   margin: 4px 6px;
-  color: #15803d;
+  color: #4a6b58;
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -34,6 +34,7 @@
   --fc-neutral-bg-color: #f5f5f5;
   --fc-today-bg-color: var(--accent-soft);
   --fc-now-indicator-color: var(--danger);
+  --fc-bg-event-opacity: 0.4;
   --fc-button-bg-color: #fff;
   --fc-button-text-color: var(--text);
   --fc-button-border-color: #d4d4d4;
@@ -139,18 +140,28 @@
   overflow-wrap: anywhere;
 }
 
+/* Значки состояния: белый кружок с тёмным знаком, виден на блоке любого цвета.
+   Красным остаётся только «!» (пересечение): он совпадает с красной рамкой блока. */
 .ev-flag {
   display: inline-grid;
-  width: 1.3em;
-  height: 1.3em;
+  width: 1.5em;
+  height: 1.5em;
   margin-right: 4px;
   place-items: center;
-  color: var(--danger);
-  font-size: 0.8em;
-  font-weight: 700;
-  line-height: 1;
-  background: #fff;
+  color: #1f2328;
+  font-size: 0.85rem;
+  vertical-align: middle;
+  background: rgb(255 255 255 / 92%);
   border-radius: 50%;
+}
+
+.ev-flag .glyph {
+  width: 0.7em;
+  height: 0.7em;
+}
+
+.ev-flag-alert {
+  color: var(--danger);
 }
 
 /* Карточка блока */

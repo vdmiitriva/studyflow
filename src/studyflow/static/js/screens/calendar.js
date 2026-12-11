@@ -89,7 +89,7 @@ function toFreeEvent(window_) {
     start: window_.starts_at,
     end: window_.ends_at,
     display: "background",
-    color: "#22C55E",
+    color: "#A7C7B3", // спокойный серо-зелёный: свободное время не должно спорить с блоками
     classNames: ["fc-free"],
     title: `Свободно: ${formatDuration(window_.minutes)}`,
     extendedProps: { free: window_ },
@@ -660,15 +660,22 @@ function renderCalendar(container) {
       return { domNodes: [ui.el("span", { class: "ev-free" }, arg.event.title)] };
     }
     const block = arg.event.extendedProps.block;
+    // Значок состояния: знак нарисован линиями (см. .glyph в стилях), подпись для подсказки и экранных читалок.
+    const flag = (kind, label) =>
+      ui.el(
+        "span",
+        { class: `ev-flag ev-flag-${kind}`, role: "img", "aria-label": label, title: label },
+        ui.el("span", { class: `glyph glyph-${kind}` }),
+      );
     const flags = [];
     if (block.conflicting_block_ids.length > 0) {
-      flags.push(ui.el("span", { class: "ev-flag", title: "Пересекается с другими блоками" }, "!"));
+      flags.push(flag("alert", "Пересекается с другими блоками"));
     }
     if (block.status === "completed") {
-      flags.push(ui.el("span", { class: "ev-flag", title: "Выполнен" }, "✓"));
+      flags.push(flag("check", "Выполнен"));
     }
     if (block.status === "skipped") {
-      flags.push(ui.el("span", { class: "ev-flag", title: "Пропущен" }, "×"));
+      flags.push(flag("cross", "Пропущен"));
     }
     return {
       domNodes: [

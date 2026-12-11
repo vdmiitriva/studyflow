@@ -97,7 +97,7 @@ function openSubjectForm(subject, onSaved) {
     oninput: (event) => setCustomColor(event.target.value),
   });
   picker.value = color.toLowerCase(); // поле цвета принимает только строчные буквы
-  const addSwatch = ui.el("label", { class: "swatch swatch-add", title: "Свой цвет" }, picker, ui.el("span", {}, "+"));
+  const addSwatch = ui.el("label", { class: "swatch swatch-add", title: "Свой цвет" }, picker, ui.el("span", {}, ui.el("span", { class: "glyph glyph-plus" })));
 
   if (!SUBJECT_COLORS.some((option) => sameColor(option.hex, color))) {
     setCustomColor(color);

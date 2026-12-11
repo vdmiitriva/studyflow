@@ -75,7 +75,7 @@ const ui = (() => {
         el(
           "button",
           { class: "modal-close", type: "button", "aria-label": "Закрыть", onclick: () => dialog.close() },
-          "×",
+          el("span", { class: "glyph glyph-cross" }),
         ),
       );
       // Esc приводит к событию cancel: отменяем его стандартное действие.
