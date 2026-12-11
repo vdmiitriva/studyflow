@@ -538,3 +538,15 @@ fieldset.swatches {
   width: 8px;
   height: 8px;
 }
+
+/* ---------- свой цвет: кружок «+» с радужной каймой ---------- */
+.swatch-add span {
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  background:
+    radial-gradient(circle, #fff 56%, transparent 58%),
+    conic-gradient(#f87171, #fbbf24, #4ade80, #38bdf8, #a78bfa, #f472b6, #f87171);
+}

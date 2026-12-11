@@ -43,13 +43,8 @@ function openSubjectForm(subject, onSaved) {
   const name = ui.el("input", { type: "text", name: "name", maxlength: 150, autocomplete: "off" });
   name.value = isEdit ? subject.name : "";
 
-  // Если цвет предмета не из нашего набора (его задали через API), оставляем его.
-  const options = [...SUBJECT_COLORS];
-  if (!options.some((option) => sameColor(option.hex, color))) {
-    options.push({ hex: color, name: "Текущий цвет" });
-  }
-
-  const swatches = options.map((option) =>
+  // Готовые цвета из набора.
+  const swatches = SUBJECT_COLORS.map((option) =>
     ui.el(
       "label",
       { class: "swatch", title: option.name },
@@ -66,6 +61,47 @@ function openSubjectForm(subject, onSaved) {
       ui.el("span", { style: `background:${option.hex}` }),
     ),
   );
+
+  /*
+   * Свой цвет. Кнопка «+» открывает системный выбор цвета. Выбранный цвет (а также
+   * цвет предмета, которого нет в нашем наборе) показывается отдельным кружком.
+   * Текст на блоках календаря подбирается сам (readableTextColor), поэтому
+   * подойдёт любой цвет.
+   */
+  const customRadio = ui.el("input", {
+    type: "radio",
+    name: "color",
+    value: "",
+    "aria-label": "Свой цвет",
+    onchange: () => {
+      color = customRadio.value;
+    },
+  });
+  const customDot = ui.el("span", {});
+  const customSwatch = ui.el("label", { class: "swatch", title: "Свой цвет", hidden: true }, customRadio, customDot);
+
+  function setCustomColor(hex) {
+    if (!COLOR_PATTERN.test(hex ?? "")) {
+      return; // принимаем только строго «#RRGGBB»
+    }
+    color = hex;
+    customRadio.value = hex;
+    customRadio.checked = true;
+    customDot.setAttribute("style", `background:${hex}`);
+    customSwatch.hidden = false;
+  }
+
+  const picker = ui.el("input", {
+    type: "color",
+    "aria-label": "Выбрать свой цвет",
+    oninput: (event) => setCustomColor(event.target.value),
+  });
+  picker.value = color.toLowerCase(); // поле цвета принимает только строчные буквы
+  const addSwatch = ui.el("label", { class: "swatch swatch-add", title: "Свой цвет" }, picker, ui.el("span", {}, "+"));
+
+  if (!SUBJECT_COLORS.some((option) => sameColor(option.hex, color))) {
+    setCustomColor(color);
+  }
 
   const save = ui.el("button", { class: "btn btn-primary", type: "submit" }, "Сохранить");
   const cancel = ui.el("button", { class: "btn", type: "button", onclick: () => dialog.close() }, "Отмена");
@@ -84,7 +120,7 @@ function openSubjectForm(subject, onSaved) {
       "fieldset",
       { class: "swatches" },
       ui.el("legend", {}, "Цвет"),
-      ui.el("div", { class: "swatch-row" }, swatches),
+      ui.el("div", { class: "swatch-row" }, swatches, customSwatch, addSwatch),
     ),
     error, // сообщение об ошибке стоит прямо над кнопками: так его видно
     ui.el("div", { class: "modal-actions" }, cancel, save),
