@@ -1,0 +1,197 @@
+/* Календарь (FullCalendar): настраиваем его цвета и форму под наш вид. */
+.calendar-card {
+  padding: 12px;
+}
+
+.calendar-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.calendar-tools .select {
+  width: auto;
+}
+
+.ev-free {
+  display: block;
+  margin: 4px 6px;
+  color: #15803d;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.calendar-hint {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+}
+
+.fc {
+  --fc-border-color: #e5e5e5;
+  --fc-page-bg-color: #fff;
+  --fc-neutral-bg-color: #f5f5f5;
+  --fc-today-bg-color: var(--accent-soft);
+  --fc-now-indicator-color: var(--danger);
+  --fc-button-bg-color: #fff;
+  --fc-button-text-color: var(--text);
+  --fc-button-border-color: #d4d4d4;
+  --fc-button-hover-bg-color: #f0f0f0;
+  --fc-button-hover-border-color: #d4d4d4;
+  --fc-button-active-bg-color: var(--text);
+  --fc-button-active-border-color: var(--text);
+  font-family: inherit;
+}
+
+/* Кнопки панели: скруглённые «таблетки», как везде в проекте. */
+.fc .fc-button {
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 500;
+  text-transform: none;
+  border-radius: 999px;
+  box-shadow: none !important;
+}
+
+.fc .fc-button-group {
+  gap: 4px;
+}
+
+.fc .fc-button-group > .fc-button {
+  margin-left: 0;
+  border-radius: 999px;
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+  color: #fff;
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.fc .fc-toolbar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fc .fc-toolbar-title {
+  font-size: 1.2rem;
+}
+
+.fc .fc-col-header-cell-cushion,
+.fc .fc-daygrid-day-number {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Время и подписи часов: один шрифт и цифры одной ширины, чтобы всё выглядело ровно. */
+.fc,
+.fc table,
+.fc .fc-timegrid-slot-label-cushion,
+.fc .fc-timegrid-axis-cushion {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc .fc-timegrid-slot-label-cushion,
+.fc .fc-timegrid-axis-cushion {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+/* Блоки */
+.fc .fc-event {
+  padding: 1px 4px;
+  font-size: 0.85rem;
+  border-width: 1px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.fc .fc-ev-completed {
+  opacity: 0.6;
+}
+
+.fc .fc-ev-skipped {
+  opacity: 0.5;
+}
+
+.fc .fc-ev-skipped .ev-title {
+  text-decoration: line-through;
+}
+
+/* Пересечение: красная рамка внутри блока и значок «!» (цвет не единственный признак). */
+.fc .fc-ev-conflict {
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+.ev-body {
+  overflow: hidden;
+}
+
+.ev-time {
+  font-weight: 600;
+}
+
+.ev-title {
+  overflow-wrap: anywhere;
+}
+
+.ev-flag {
+  display: inline-grid;
+  width: 1.3em;
+  height: 1.3em;
+  margin-right: 4px;
+  place-items: center;
+  color: var(--danger);
+  font-size: 0.8em;
+  font-weight: 700;
+  line-height: 1;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* Карточка блока */
+.block-when {
+  margin: 0 0 12px;
+  font-weight: 500;
+}
+
+.block-conflicts {
+  margin: 12px 0 0;
+  padding: 12px;
+  background: var(--danger-soft);
+  border-radius: var(--radius-sm);
+}
+
+.block-conflicts p {
+  margin: 0 0 6px;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.block-conflicts ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.conflict-list {
+  margin: 0 0 4px;
+  padding-left: 20px;
+}
+
+@media (max-width: 799px) {
+  .calendar-card {
+    padding: 8px;
+  }
+
+  .fc .fc-toolbar-title {
+    font-size: 1.05rem;
+  }
+
+  .fc .fc-button {
+    padding: 0 12px;
+  }
+}

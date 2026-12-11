@@ -11,7 +11,7 @@ const app = { user: null }; // user: профиль вошедшего или nu
 // сюда подставляем настоящие экраны.
 const ROUTES = {
   today: { title: "Сегодня", render: renderTodayStub },
-  calendar: { title: "Календарь", render: renderPlaceholder },
+  calendar: { title: "Календарь", render: renderCalendar },
   tasks: { title: "Задачи", render: renderTasks },
   subjects: { title: "Предметы", render: renderSubjects },
   settings: { title: "Настройки", render: renderPlaceholder },
@@ -22,8 +22,17 @@ function routeName() {
   return Object.hasOwn(ROUTES, name) ? name : "today";
 }
 
+// Если экран вернул функцию, мы вызовем её при уходе с экрана (например,
+// календарь освобождает свои ресурсы).
+let leaveScreen = null;
+
 // Рисует то, что нужно показать сейчас: вход или текущий экран.
 function showScreen() {
+  if (leaveScreen) {
+    leaveScreen();
+    leaveScreen = null;
+  }
+
   const root = document.getElementById("app");
   const nav = document.getElementById("nav");
   const screen = document.getElementById("screen");
@@ -46,7 +55,8 @@ function showScreen() {
     link.classList.toggle("active", link.dataset.route === name);
   }
   document.title = `${route.title} · StudyFlow`;
-  route.render(screen, route);
+  const cleanup = route.render(screen, route);
+  leaveScreen = typeof cleanup === "function" ? cleanup : null;
 }
 
 function handleLoggedIn(user) {

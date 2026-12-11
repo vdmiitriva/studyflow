@@ -200,7 +200,11 @@ const api = (() => {
   // Поле detail бывает строкой, списком (ошибки полей, код 422) или объектом.
   function errorText(error) {
     if (!(error instanceof ApiError)) {
-      return "Произошла непредвиденная ошибка.";
+      // Не ответ сервера, а поломка в коде страницы: подробности в консоль (F12)
+      // и краткая причина в сообщении, чтобы ошибку легко было найти.
+      console.error(error);
+      const reason = error && error.message ? `: ${error.message}` : ".";
+      return `Произошла непредвиденная ошибка${reason}`;
     }
     if (error.status === 0) {
       return "Нет связи с сервером. Он запущен?";

@@ -79,7 +79,6 @@ function openSubjectForm(subject, onSaved) {
         submit();
       },
     },
-    error,
     ui.el("label", { class: "field" }, ui.el("span", {}, "Название"), name),
     ui.el(
       "fieldset",
@@ -87,14 +86,16 @@ function openSubjectForm(subject, onSaved) {
       ui.el("legend", {}, "Цвет"),
       ui.el("div", { class: "swatch-row" }, swatches),
     ),
+    error, // сообщение об ошибке стоит прямо над кнопками: так его видно
     ui.el("div", { class: "modal-actions" }, cancel, save),
   );
 
-  const dialog = ui.modal(isEdit ? "Изменить предмет" : "Новый предмет", form);
+  const dialog = ui.modal(isEdit ? "Изменить предмет" : "Новый предмет", form, { persistent: true });
 
   function showError(text) {
     error.textContent = text;
     error.hidden = false;
+    error.scrollIntoView({ block: "nearest" });
   }
 
   async function submit() {

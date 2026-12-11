@@ -59,18 +59,38 @@ const ui = (() => {
   }
 
   /*
-   * Окно поверх страницы на родном элементе <dialog>: он сам затемняет фон,
-   * перехватывает клавиатуру и закрывается по Esc. Щелчок по затемнению тоже
-   * закрывает окно. После закрытия окно удаляется со страницы.
+   * Окно поверх страницы на родном элементе <dialog>: он сам затемняет фон и
+   * перехватывает клавиатуру. После закрытия окно удаляется со страницы.
+   *
+   * Обычное окно закрывается щелчком мимо и по Esc.
+   * persistent: true (окна с формами) закрывается ТОЛЬКО крестиком или кнопкой
+   * «Отмена», чтобы случайный щелчок не стёр набранное.
    */
-  function modal(title, ...body) {
-    const dialog = el("dialog", { class: "modal" }, el("h2", {}, title), ...body);
+  function modal(title, body, { persistent = false } = {}) {
+    const dialog = el("dialog", { class: "modal" });
+    const head = el("div", { class: "modal-head" }, el("h2", {}, title));
+
+    if (persistent) {
+      head.append(
+        el(
+          "button",
+          { class: "modal-close", type: "button", "aria-label": "Закрыть", onclick: () => dialog.close() },
+          "×",
+        ),
+      );
+      // Esc приводит к событию cancel: отменяем его стандартное действие.
+      dialog.addEventListener("cancel", (event) => event.preventDefault());
+    } else {
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+          dialog.close();
+        }
+      });
+    }
+
+    // Заголовок (с крестиком) стоит на месте, а прокручивается только содержимое.
+    dialog.append(head, el("div", { class: "modal-body" }, body));
     dialog.addEventListener("close", () => dialog.remove());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) {
-        dialog.close();
-      }
-    });
     document.body.append(dialog);
     dialog.showModal();
     return dialog;
@@ -94,7 +114,10 @@ const ui = (() => {
         },
         confirmLabel,
       );
-      const dialog = modal(title, el("p", { class: "muted" }, text), el("div", { class: "modal-actions" }, no, yes));
+      const dialog = modal(
+        title,
+        el("div", {}, el("p", { class: "muted" }, text), el("div", { class: "modal-actions" }, no, yes)),
+      );
       dialog.addEventListener("close", () => resolve(answer));
     });
   }

@@ -55,7 +55,8 @@
 }
 
 /* 16px в полях ввода: иначе iPhone приближает страницу при фокусе. */
-.field input {
+.field input,
+.field textarea {
   width: 100%;
   min-height: 48px;
   padding: 0 14px;
@@ -66,7 +67,9 @@
   border-radius: var(--radius-sm);
 }
 
-.field input:focus {
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
   border-color: transparent;
   outline: 2px solid var(--accent);
 }
@@ -218,24 +221,72 @@
 
 /* ---------- окна ---------- */
 dialog.modal {
-  width: min(92vw, 440px);
-  padding: 24px;
+  width: min(92vw, 480px);
+  padding: 0;
   color: var(--text);
   background: var(--card);
   border: 0;
   border-radius: var(--radius);
 }
 
+/* Окно не прокручивается само: overflow: hidden сохраняет скруглённые углы.
+   Прокручивается только .modal-body внутри. display задаём только для
+   открытого окна, чтобы закрытое по-прежнему скрывалось. */
+dialog.modal[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: hidden;
+}
+
 dialog.modal::backdrop {
   background: rgb(0 0 0 / 40%);
 }
 
+.modal-head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 16px 12px 24px;
+}
+
+.modal-body {
+  padding: 4px 24px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cfcfcf transparent;
+}
+
 dialog.modal h2 {
-  margin-bottom: 16px;
+  margin: 0;
+}
+
+.modal-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -10px 0 0 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 28px;
+  line-height: 1;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: #f0f0f0;
 }
 
 .modal-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 10px;
   margin-top: 20px;
@@ -374,4 +425,116 @@ fieldset.swatches {
   white-space: nowrap;
   background: var(--accent-soft);
   border-radius: 999px;
+}
+
+/* ---------- форма задачи и отметка «выполнено» ---------- */
+.field textarea {
+  padding: 12px 14px;
+  font-size: 16px;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+}
+
+.btn-text {
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.chip-radio {
+  position: relative;
+}
+
+.chip-radio input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip-radio span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--card);
+  border: 1px solid #d4d4d4;
+  border-radius: 999px;
+}
+
+.chip-radio input:checked + span {
+  color: #fff;
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.chip-radio input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.check-btn {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.check-btn span {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 2px solid #b5b5b5;
+  border-radius: 50%;
+}
+
+.check-btn[aria-pressed="true"] span {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.check-btn[aria-pressed="true"] span::after {
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  content: "";
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.check-btn:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.meta-subject {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot-sm {
+  width: 8px;
+  height: 8px;
 }
