@@ -129,6 +129,7 @@
 }
 
 .ev-body {
+  height: 100%;
   overflow: hidden;
 }
 
@@ -138,6 +139,25 @@
 
 .ev-title {
   overflow-wrap: anywhere;
+}
+
+/* Короткие блоки (этот класс ставит сам FullCalendar): время и название в одну
+   строку, название обрезается многоточием. */
+.fc-timegrid-event-short .ev-body {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.fc-timegrid-event-short .ev-time {
+  flex: none;
+}
+
+.fc-timegrid-event-short .ev-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Значки состояния: белый кружок с тёмным знаком, виден на блоке любого цвета.
