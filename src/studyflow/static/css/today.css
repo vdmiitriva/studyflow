@@ -1,0 +1,119 @@
+/* Экран «Сегодня». */
+.today-date {
+  margin: -4px 0 16px;
+}
+
+.today-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.today-main,
+.today-side,
+.two-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Между карточками отступ задаёт gap, поэтому общий верхний отступ карточек отключаем. */
+.today-main > .card,
+.today-side > .card,
+.two-cards > .card {
+  margin-top: 0;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.card-label {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.big {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.today-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.reason {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.counter {
+  padding: 2px 10px;
+  font-size: 0.85rem;
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+
+.counter.bad {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.progress {
+  height: 6px;
+  margin: 4px 0 12px;
+  overflow: hidden;
+  background: #ececec;
+  border-radius: 3px;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+}
+
+.stat-row.bad {
+  color: var(--danger);
+}
+
+.today-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 800px) {
+  .today-grid {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+  }
+
+  .two-cards {
+    flex-direction: row;
+  }
+
+  .two-cards > .card {
+    flex: 1;
+  }
+}

@@ -1,0 +1,40 @@
+/* Экран «Настройки». */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+}
+
+.settings > .card {
+  margin-top: 0;
+}
+
+.hours-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hours-row .field {
+  margin-bottom: 0;
+}
+
+.field + .hours-row,
+.hours-row + .modal-actions,
+.hours-row + .message {
+  margin-top: 14px;
+}
+
+.zone-tools {
+  margin: -6px 0 14px;
+}
+
+.settings .modal-actions {
+  justify-content: flex-start;
+}
+
+.account-email {
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
+}

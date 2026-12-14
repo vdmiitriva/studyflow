@@ -10,11 +10,11 @@ const app = { user: null }; // user: профиль вошедшего или nu
 // Таблица экранов. На следующих этапах вместо renderPlaceholder
 // сюда подставляем настоящие экраны.
 const ROUTES = {
-  today: { title: "Сегодня", render: renderTodayStub },
+  today: { title: "Сегодня", render: renderToday },
   calendar: { title: "Календарь", render: renderCalendar },
   tasks: { title: "Задачи", render: renderTasks },
   subjects: { title: "Предметы", render: renderSubjects },
-  settings: { title: "Настройки", render: renderPlaceholder },
+  settings: { title: "Настройки", render: renderSettings },
 };
 
 function routeName() {
@@ -110,35 +110,10 @@ function renderPlaceholder(container, route) {
   );
 }
 
-function renderTodayStub(container) {
-  const user = app.user;
-
-  function row(label, value) {
-    return ui.el(
-      "div",
-      { class: "row" },
-      ui.el("span", { class: "muted" }, label),
-      ui.el("span", {}, value ?? "—"),
-    );
-  }
-
-  container.append(
-    ui.el("h1", {}, `Здравствуйте, ${user.name || user.email || "друг"}!`),
-    ui.el(
-      "div",
-      { class: "card" },
-      ui.el("h2", {}, "Ваш профиль"),
-      row("Почта", user.email),
-      row("Часовой пояс", user.timezone),
-      row("Рабочий день", `${user.day_start}–${user.day_end}`),
-      ui.el("button", { class: "btn", type: "button", onclick: logout }, "Выйти"),
-    ),
-  );
-}
-
 // ---------- запуск ----------
 
 async function start() {
+  initAccent(); // сохранённый цвет оформления применяем сразу, до показа экрана
   try {
     app.user = await api.get("/auth/me");
   } catch (err) {
